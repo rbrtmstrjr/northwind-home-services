@@ -18,7 +18,7 @@ export function Faqs({ items = defaultFaqs }: { items?: Faq[] }) {
           title="Answers, upfront."
           className="mx-auto"
         />
-        <div className="mt-10 divide-y divide-line-soft overflow-hidden rounded-2xl border border-line bg-surface">
+        <div className="surface-card mt-10 divide-y divide-line-soft overflow-hidden rounded-2xl">
           {items.map((f, i) => {
             const isOpen = open === i;
             return (

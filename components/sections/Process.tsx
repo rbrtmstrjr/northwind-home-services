@@ -22,14 +22,16 @@ export function Process() {
         <RevealStagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <StaggerItem key={s.title}>
-              <div className="group relative h-full rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-brand-500/40">
-                <span className="font-display text-sm font-semibold text-brand-400">
-                  0{i + 1}
-                </span>
-                <span className="mt-3 grid h-11 w-11 place-items-center rounded-xl bg-brand-500/10 text-brand-300 transition-colors group-hover:bg-brand-500/20">
-                  <s.icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-4 font-display text-lg font-semibold">{s.title}</h3>
+              <div className="surface-card surface-card-hover group relative h-full rounded-2xl p-6">
+                <div className="flex items-center justify-between">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-500/12 text-brand-300 transition-colors group-hover:bg-brand-500/20">
+                    <s.icon className="h-5 w-5" />
+                  </span>
+                  <span className="font-display text-3xl font-bold leading-none text-line">
+                    0{i + 1}
+                  </span>
+                </div>
+                <h3 className="mt-5 font-display text-lg font-semibold">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">{s.body}</p>
               </div>
             </StaggerItem>

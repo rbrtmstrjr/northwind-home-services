@@ -16,7 +16,7 @@ export function Testimonials() {
         <RevealStagger className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {reviews.map((r) => (
             <StaggerItem key={r.name}>
-              <figure className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6">
+              <figure className="surface-card surface-card-hover flex h-full flex-col rounded-2xl p-6">
                 <Quote className="h-7 w-7 text-brand-500/40" />
                 <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-ink">
                   “{r.quote}”

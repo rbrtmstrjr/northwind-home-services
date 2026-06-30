@@ -1,14 +1,15 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/cn";
 
+/**
+ * CSS load-in reveal. Content is visible by default and animates in via a
+ * fill-both keyframe, so it can NEVER get stuck hidden (no JS / IntersectionObserver
+ * dependency). Reduced-motion is handled globally (animation shortcut to final state).
+ */
 export function Reveal({
   children,
   className,
   delay = 0,
-  y = 18,
-  as = "div",
+  as: As = "div",
 }: {
   children: React.ReactNode;
   className?: string;
@@ -16,18 +17,13 @@ export function Reveal({
   y?: number;
   as?: "div" | "li" | "section";
 }) {
-  const reduce = useReducedMotion();
-  const MotionTag = motion[as];
   return (
-    <MotionTag
-      className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay }}
+    <As
+      className={cn("reveal", className)}
+      style={delay ? { animationDelay: `${delay}s` } : undefined}
     >
       {children}
-    </MotionTag>
+    </As>
   );
 }
 
@@ -38,42 +34,16 @@ export function RevealStagger({
   children: React.ReactNode;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={cn(className)}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-80px" }}
-      variants={{
-        hidden: {},
-        show: { transition: { staggerChildren: reduce ? 0 : 0.08 } },
-      }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={cn("reveal-stagger", className)}>{children}</div>;
 }
 
 export function StaggerItem({
   children,
   className,
-  y = 18,
 }: {
   children: React.ReactNode;
   className?: string;
   y?: number;
 }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      variants={{
-        hidden: reduce ? { opacity: 0 } : { opacity: 0, y },
-        show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
-      }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }

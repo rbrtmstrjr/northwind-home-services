@@ -9,9 +9,9 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-brand-500 text-white hover:bg-brand-400 hover:-translate-y-0.5 glow-brand",
+    "bg-gradient-to-b from-brand-400 to-brand-600 text-white hover:from-brand-300 hover:to-brand-500 hover:-translate-y-0.5 glow-brand",
   ember:
-    "bg-ember-500 text-[#1a1206] hover:bg-ember-400 hover:-translate-y-0.5 glow-ember",
+    "bg-gradient-to-b from-ember-400 to-ember-600 text-[#1a1206] hover:-translate-y-0.5 glow-ember",
   outline:
     "ring-hairline text-ink hover:bg-surface-2 hover:-translate-y-0.5",
   ghost: "text-ink-muted hover:text-ink hover:bg-surface-2",

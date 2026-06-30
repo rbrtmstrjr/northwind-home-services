@@ -18,7 +18,7 @@ export function CareClubTeaser() {
     <Section>
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-line bg-surface p-8 sm:p-12">
+          <div className="border-gradient relative overflow-hidden rounded-3xl bg-surface p-8 sm:p-12">
             <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
               <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-brand-600/20 blur-[100px]" />
               <div className="absolute -bottom-24 -left-10 h-72 w-72 rounded-full bg-ember-500/10 blur-[100px]" />
@@ -47,7 +47,7 @@ export function CareClubTeaser() {
 
               <ul className="grid gap-3 sm:grid-cols-1">
                 {perks.map((p) => (
-                  <li key={p} className="flex items-center gap-3 rounded-xl border border-line-soft bg-bg/40 px-4 py-3">
+                  <li key={p} className="surface-card flex items-center gap-3 rounded-xl px-4 py-3">
                     <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-positive/15 text-positive">
                       <Check className="h-4 w-4" />
                     </span>

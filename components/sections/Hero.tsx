@@ -26,8 +26,9 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.05}>
-            <h1 className="mt-6 text-balance text-5xl font-bold leading-[1.02] sm:text-6xl md:text-7xl">
-              Comfort,{" "}
+            <h1 className="mt-6 text-balance text-[3.25rem] font-bold leading-[0.92] sm:text-7xl md:text-[5.25rem]">
+              Comfort,
+              <br />
               <span className="text-gradient">done right.</span>
             </h1>
           </Reveal>
@@ -70,7 +71,7 @@ export function Hero() {
 
         {/* Visual */}
         <Reveal delay={0.15} className="relative">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-3xl ring-hairline glow-brand sm:aspect-[5/5]">
+          <div className="border-gradient relative aspect-[4/5] overflow-hidden rounded-[1.75rem] glow-brand sm:aspect-[5/5]">
             <Image
               src={img(images.heroHome, 1100)}
               alt="A warm, comfortable modern living room"
@@ -83,20 +84,20 @@ export function Hero() {
           </div>
 
           {/* Floating stat card */}
-          <div className="absolute -bottom-5 -left-4 animate-float rounded-2xl border border-line glass p-4 shadow-2xl sm:-left-8">
+          <div className="ring-hairline absolute -bottom-5 -left-4 animate-float rounded-2xl glass p-4 shadow-2xl sm:-left-8">
             <div className="flex items-center gap-3">
               <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-500/15 text-brand-300">
                 <Clock className="h-5 w-5" />
               </span>
               <div>
-                <p className="font-display text-2xl font-bold leading-none">{"< 60 min"}</p>
+                <p className="font-display text-2xl font-bold leading-none text-cool">{"< 60 min"}</p>
                 <p className="mt-1 text-xs text-ink-muted">avg. emergency response</p>
               </div>
             </div>
           </div>
 
           {/* Hot/cold chip */}
-          <div className="absolute -top-3 right-4 inline-flex items-center gap-2 rounded-full border border-line glass px-3 py-1.5 text-xs font-medium sm:right-8">
+          <div className="ring-hairline absolute -top-3 right-4 inline-flex items-center gap-2 rounded-full glass px-3 py-1.5 text-xs font-medium sm:right-8">
             <span className="inline-flex items-center gap-1 text-brand-300"><Snowflake className="h-3.5 w-3.5" /> Cooling</span>
             <span className="text-ink-faint">+</span>
             <span className="inline-flex items-center gap-1 text-ember-400"><Flame className="h-3.5 w-3.5" /> Heating</span>

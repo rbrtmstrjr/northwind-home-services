@@ -13,7 +13,7 @@ export function ServiceCard({ service, className }: { service: Service; classNam
     <Link
       href={`/services/${service.slug}`}
       className={cn(
-        "group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-2xl ring-hairline",
+        "group relative flex min-h-[300px] flex-col justify-end overflow-hidden rounded-2xl ring-hairline transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_30px_70px_-30px_rgba(76,131,255,0.5)]",
         className,
       )}
     >

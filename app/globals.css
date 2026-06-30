@@ -1,45 +1,50 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Northwind Home Services — Bold Modern Dark design system
-   Electric-blue (cooling) primary + amber (heating) accent.
+   Northwind Home Services — Premium Dark design system
+   Ice-cyan → electric-blue (cooling) · ember-amber (heating)
+   Depth via ambient gradients + grain, elevated glass surfaces.
    ============================================================ */
 @theme {
-  /* Surfaces */
-  --color-bg: #0a0c12;
-  --color-surface: #11141b;
-  --color-surface-2: #161b25;
-  --color-elevated: #1b2233;
-  --color-line: #232b3d;
-  --color-line-soft: #19202e;
+  /* Surfaces — deep ink with a blue undertone */
+  --color-bg: #070a11;
+  --color-surface: #0d121c;
+  --color-surface-2: #131a26;
+  --color-elevated: #1a2231;
+  --color-line: #273044;
+  --color-line-soft: #1b2331;
 
   /* Text tiers */
-  --color-ink: #f3f6fb;
-  --color-ink-muted: #aab4c5;
-  --color-ink-faint: #707a8e;
+  --color-ink: #f4f7fc;
+  --color-ink-muted: #b2bccd;
+  --color-ink-faint: #79839a;
 
   /* Brand — electric blue (cooling) */
-  --color-brand-300: #9dbdff;
-  --color-brand-400: #6fa0ff;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4fd7;
+  --color-brand-300: #aec8ff;
+  --color-brand-400: #7aa3ff;
+  --color-brand-500: #4c83ff;
+  --color-brand-600: #2f6bff;
+  --color-brand-700: #2057e0;
+
+  /* Ice — cyan companion (the "cold") */
+  --color-ice-300: #9fe3ff;
+  --color-ice-400: #66d2ff;
+  --color-ice-500: #2cb7f0;
 
   /* Ember — warm amber (heating) */
-  --color-ember-300: #ffc98a;
-  --color-ember-400: #ffb257;
+  --color-ember-300: #ffd0a0;
+  --color-ember-400: #ffb066;
   --color-ember-500: #ff8a3d;
-  --color-ember-600: #f97316;
+  --color-ember-600: #f9701c;
 
   /* Status */
-  --color-positive: #34d399;
-  --color-danger: #f87171;
+  --color-positive: #36d399;
+  --color-danger: #fb7185;
 
-  /* Fonts (CSS vars injected by next/font in layout.tsx) */
+  /* Fonts */
   --font-display: var(--font-grotesk), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-dmsans), ui-sans-serif, system-ui, sans-serif;
 
-  /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -49,6 +54,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
+    position: relative;
     background-color: var(--color-bg);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -56,10 +62,32 @@
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
+  /* Ambient color wash — gives the whole page depth instead of flat charcoal */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(95% 55% at 50% -8%, rgba(76, 131, 255, 0.12), transparent 60%),
+      radial-gradient(55% 45% at 100% 2%, rgba(255, 138, 61, 0.07), transparent 55%),
+      radial-gradient(50% 40% at 0% 8%, rgba(44, 183, 240, 0.06), transparent 55%);
+  }
+  /* Fine film grain — the difference between "flat" and "premium" */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
-    line-height: 1.03;
+    letter-spacing: -0.03em;
+    line-height: 1.0;
   }
   ::selection {
     background: var(--color-brand-500);
@@ -81,36 +109,80 @@
 }
 
 @layer utilities {
+  /* Signature cool→warm gradient text */
   .text-gradient {
-    background-image: linear-gradient(100deg, var(--color-brand-400) 0%, var(--color-brand-300) 42%, var(--color-ember-400) 100%);
+    background-image: linear-gradient(100deg, var(--color-ice-400) 0%, var(--color-brand-400) 45%, var(--color-ember-400) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
   .text-cool {
-    background-image: linear-gradient(100deg, #c2d6ff 0%, var(--color-brand-400) 100%);
+    background-image: linear-gradient(100deg, var(--color-ice-300) 0%, var(--color-brand-400) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
+  .text-warm {
+    background-image: linear-gradient(100deg, var(--color-ember-300) 0%, var(--color-ember-500) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Premium elevated card: subtle vertical gradient + top highlight line + hairline ring */
+  .surface-card {
+    background-image: linear-gradient(180deg, color-mix(in oklab, var(--color-surface-2) 92%, white 2%), var(--color-surface));
+    box-shadow:
+      inset 0 0 0 1px var(--color-line),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
+      0 1px 1px rgba(0, 0, 0, 0.3);
+  }
+  .surface-card-hover {
+    transition: box-shadow 0.3s var(--ease-out-soft), transform 0.3s var(--ease-out-soft);
+  }
+  .surface-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in oklab, var(--color-brand-500) 45%, var(--color-line)),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+      0 24px 60px -28px rgba(76, 131, 255, 0.45);
+  }
+
+  /* Gradient hairline border (for hero / featured panels) */
+  .border-gradient {
+    position: relative;
+  }
+  .border-gradient::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, color-mix(in oklab, var(--color-ice-400) 60%, transparent), color-mix(in oklab, var(--color-brand-500) 30%, transparent) 45%, color-mix(in oklab, var(--color-ember-500) 55%, transparent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
   .bg-grid {
     background-image: radial-gradient(circle at center, var(--color-line) 1px, transparent 1px);
-    background-size: 28px 28px;
+    background-size: 30px 30px;
   }
   .ring-hairline {
     box-shadow: inset 0 0 0 1px var(--color-line);
   }
   .glass {
-    background: color-mix(in oklab, var(--color-surface) 72%, transparent);
-    backdrop-filter: blur(12px);
+    background: color-mix(in oklab, var(--color-bg) 68%, transparent);
+    backdrop-filter: blur(14px) saturate(140%);
   }
   .glow-brand {
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-brand-500) 28%, transparent),
-                0 22px 70px -24px color-mix(in oklab, var(--color-brand-500) 55%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-brand-500) 30%, transparent),
+                0 30px 80px -30px color-mix(in oklab, var(--color-brand-500) 60%, transparent);
   }
   .glow-ember {
-    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-ember-500) 28%, transparent),
-                0 22px 70px -24px color-mix(in oklab, var(--color-ember-500) 50%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-ember-500) 30%, transparent),
+                0 30px 80px -30px color-mix(in oklab, var(--color-ember-500) 50%, transparent);
   }
   .mask-fade-b {
     -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent);
@@ -123,4 +195,23 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
   }
+
+  /* Reliable load-in reveal — content always ends visible (animation-fill: both),
+     so it can never get stuck hidden, and reduced-motion shortcuts to the end. */
+  @keyframes reveal-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  .reveal {
+    animation: reveal-in 0.6s var(--ease-out-soft) both;
+  }
+  .reveal-stagger > * {
+    animation: reveal-in 0.55s var(--ease-out-soft) both;
+  }
+  .reveal-stagger > *:nth-child(2) { animation-delay: 0.06s; }
+  .reveal-stagger > *:nth-child(3) { animation-delay: 0.12s; }
+  .reveal-stagger > *:nth-child(4) { animation-delay: 0.18s; }
+  .reveal-stagger > *:nth-child(5) { animation-delay: 0.24s; }
+  .reveal-stagger > *:nth-child(6) { animation-delay: 0.30s; }
+  .reveal-stagger > *:nth-child(n+7) { animation-delay: 0.36s; }
 }

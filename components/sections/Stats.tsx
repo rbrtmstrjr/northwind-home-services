@@ -5,15 +5,14 @@ import { site } from "@/lib/site";
 export function Stats() {
   return (
     <Container>
-      <RevealStagger className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl ring-hairline bg-line lg:grid-cols-4">
+      <RevealStagger className="border-gradient grid grid-cols-2 gap-px overflow-hidden rounded-3xl bg-line-soft lg:grid-cols-4">
         {site.stats.map((s) => (
           <StaggerItem key={s.label}>
-            <div className="h-full bg-surface px-6 py-8 text-center">
+            <div className="group h-full bg-surface px-6 py-9 text-center transition-colors hover:bg-surface-2">
               <p className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
-                <span className="text-ink">{s.value}</span>
-                <span className="text-brand-400">{s.suffix}</span>
+                <span className="text-gradient">{s.value}{s.suffix}</span>
               </p>
-              <p className="mt-2 text-sm text-ink-muted">{s.label}</p>
+              <p className="mt-2.5 text-sm text-ink-muted">{s.label}</p>
             </div>
           </StaggerItem>
         ))}

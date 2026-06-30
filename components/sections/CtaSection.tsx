@@ -12,7 +12,7 @@ export function CtaSection() {
     <Section>
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-line">
+          <div className="border-gradient relative overflow-hidden rounded-3xl">
             <Image
               src={img(images.homeNight, 1600)}
               alt=""
